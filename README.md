@@ -24,7 +24,10 @@ http://localhost:8000.
 
 ## Model code and data
 
-The model code, input data and results of the paper are archived on Zenodo: https://doi.org/10.5281/zenodo.23807125
+The model code, input data and results of the paper are archived on Zenodo:
+
+> Liu, Y., Cai, W., Hu, M., Kondo, Y., Zhou, N., Liu, H., Hertwich, E., & Wang, R. (2026). Code and data for "Declining construction emissions in China mask a shrinking mitigation window" (Version v1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.23807125
+
 
 Scenarios that apply a single measure were computed with the same model for this explorer. They are not reported in
 the paper and are not part of the Zenodo record.
