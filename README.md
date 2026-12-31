@@ -2,8 +2,8 @@
 
 Interactive data explorer for the paper:
 
-> Yuan Liu, Weiguang Cai, Mingming Hu, Yasushi Kondo, Nan Zhou, Hanlong Liu, Edgar Hertwich & Ranran Wang.
-> Declining construction emissions in China mask a shrinking mitigation window. *Nature Climate Change* (2027).
+> Liu, Y., Cai, W., Hu, M., Kondo, Y., Zhou, N., Liu, H., Hertwich, E., & Wang, R. (2027).
+> Declining construction emissions in China mask a shrinking mitigation window. *Nature Climate Change*.
 > https://doi.org/10.1038/s41558-026-02831-6
 
 The explorer shows floor area, construction materials and CO₂ emissions of building construction in China by
