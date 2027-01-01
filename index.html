@@ -155,12 +155,25 @@ footer{border-color:var(--bd)}
 @media(max-width:860px){body{background:var(--card)}.top h1,[lang=en] .top h1{font-size:19px}[lang=en] .top nav{gap:0 20px}#explore{padding-top:0}#kind,#panel{border:0!important}#panel{border-bottom:1px solid var(--bd)!important}#fig{border:0;background:none}#kind .ph{border:0;color:var(--ink)}#side>summary{color:var(--ink)!important}#plot{background:#fff}#kind .ph::before{margin-right:9px}#side>summary::before{margin-right:0}
 #about{padding:0 16px 30px}#about section,#about .lead>div{display:block}#about section{padding:26px 0}#about .lead{padding:26px 0 24px}#about .lead h2,#about [data-l=zh] .lead h2{font-size:25px;margin-bottom:12px}#about .lead blockquote{margin-top:16px}#about .go{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
+<style>
+@media(min-width:861px){#kind .ph,#panel .ph{background:var(--th);color:#fff;border-color:var(--th)}}
+#about{font-size:15.5px;padding-bottom:36px}#about [data-l=zh]{line-height:1.75}
+#about section{padding:24px 0;grid-template-columns:200px minmax(0,1fr)}#about section:not(.lead) h2{font-size:18.5px}
+#about .lead{padding:34px 0 28px}#about .lead h2,#about [data-l=zh] .lead h2{font-size:29px;margin-bottom:14px}#about .lead>div{gap:16px 44px}
+#about blockquote{padding:15px 20px;font-size:15px;line-height:1.65}#about p+blockquote{margin-top:10px}
+#about .go{gap:14px}#about [data-l] .go li{margin:0}#about .go li,#about .go li:first-child,#about .go li:last-child{padding:13px 18px 14px;font-size:14.5px;line-height:1.6}#about .go a{font-size:16px;margin-bottom:3px}
+.cov div,.cov div:first-child,.cov div:last-child,#about [data-l=zh] .cov div{font-size:14px;line-height:1.55}.cov b{font-size:30px;margin-bottom:5px}
+#about table{font-size:15.5px}#about tbody :is(th,td){padding-block:7px}#about tbody tr:first-child>*{padding-top:0}#about table{margin-top:0}#about tbody tr:last-child>*{padding-bottom:0}
+#about li,#about [data-l=zh] li{margin:3px 0}#about ul li:first-child{margin-top:0}#about ul li:last-child{margin-bottom:0}
+@media(max-width:1080px){#about section{grid-template-columns:160px minmax(0,1fr)}}
+@media(max-width:860px){#about section{padding:22px 0}#about .lead{padding:22px 0}#about .lead h2,#about [data-l=zh] .lead h2{font-size:24px}}
+</style>
 <style>footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}footer a{color:inherit}</style>
 <footer><span lang="en">Liu et al., Declining construction emissions in China mask a shrinking mitigation window, <i>Nature Climate Change</i> (2027). <a href="https://doi.org/10.1038/s41558-026-02831-6">https://doi.org/10.1038/s41558-026-02831-6</a>.</span> <span data-l="en" style="white-space:nowrap">Data: CC BY 4.0. Code: MIT License.</span><span data-l="zh" style="white-space:nowrap" hidden>数据：CC BY 4.0；代码：MIT</span></footer>
 
 <script>
 {
-const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)],YR=Array.from({length:16},(_,i)=>2025+i*5),SC={stock:1e3,inflow:1e4,reno:1e4,outflow:1e4,prim:1e4,rec:1e4,eprim:1e5,esec:1e5};
+const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)],YR=Array.from({length:16},(_,i)=>2025+i*5),SC={stock:1e5,inflow:1e6,reno:1e6,outflow:1e6,prim:1e5,rec:1e5,eprim:1e6,esec:1e6};
 let L='en';
 const zp=p=>/^[+−]/.test(p)?(p[0]=='−'?'减少':'增加')+p.slice(1):'没有变化';
 const TX={en:{h1:'China construction emissions explorer','n-about':'About','n-floor-area':'Building floor area','n-materials':'Construction materials','n-emissions':'CO₂ emissions',toa:'Type of analysis',doc:'Construction emissions explorer',ld:'Loading data',all:'All',of:(a,b)=>`${a} of ${b}`,sa:'Select all',def:'Definition: ',mm:'Definitions of M1–M5',his:'Historical',prj:'Projected',yr1:'Year',net:'Net',bl:'2 °C carbon budget',th:{trend:'Year',bld:'Building type',start:'Start year',meas:'Measures',scen:'Scenario'},sp:' ',py:' per year',un:'Unit: ',src:'Source: ',cj:' ',chart:'Chart',table:'Table',csv:'Download CSV',png:'Download PNG',cpd:'Copied',cpf:'Copy failed',cp:'Copy citation',lnk:'Copy link',load:p=>`Loading data ${p}%`,fail:'The data could not be loaded. Please refresh the page.',nob:'The value without intervention is zero, so a percentage change cannot be calculated. Select absolute values.',zren:'Renovated floor area is zero without intervention and at low ambition. Select medium or high ambition.',zero:'All values are zero for this selection.',none:'No data for this selection. Select at least one category in each filter.',st1:'Choose the type of analysis',st2:'Filter data',reset:'Reset filters',
@@ -203,12 +216,12 @@ const W2=v=>v=='stock'||v=='inflow'||v=='reno'||v=='outflow'?6:v[0]=='e'?10:9;
 const allow=()=>S.topic=='area'?{b:S.b,o:S.s}:{b:S.b,o:S.m};
 function vec(src,met,ti,dim,al=allow()){const ps=met=='etot'?['eprim','esec']:[met],n=LEN[dim],r=Array(n).fill(0);for(const p of ps){const w=W2(p),a=src[p];for(let b=0;b<5;b++)if(al.b[b])for(let j=0;j<w;j++)if(al.o[j]){const s=a[b*w+j];if(s)r[dim=='b'?b:j]+=s[ti]/SC[p]}}return r}
 const sk=(amb,ms,st)=>amb=='N'?'N':`${amb}${st}-${ms}`,sum=a=>a.reduce((x,y)=>x+y,0),ti=()=>S.year=='cum'?16:YR.indexOf(+S.year);
-const AN={},ak=()=>`${need()[0]}-${sk(S.amb,S.ms,S.start)}`.toLowerCase();async function la(k){k=k.split('-').slice(0,2).join('-');if(la[k])return;la[k]=1;try{const r=await fetch(`annual/${k}.json`+(window.claude?'':'?v=3'));if(!r.ok)throw 0;const j=await r.json();if(k=='history')AN[k]=j;else for(const m in j)AN[m=='all'?k:`${k}-${m}`]=j[m]}catch{err=1;la[k]=0}if(page!='about')show()}
+const AN={},ak=()=>`${need()[0]}-${sk(S.amb,S.ms,S.start)}`.toLowerCase();async function la(k){k=k.split('-').slice(0,2).join('-');if(la[k])return;la[k]=1;try{const r=await fetch(`annual/${k}.json`+(window.claude?'':'?v=4'));if(!r.ok)throw 0;const j=await r.json();if(k=='history')AN[k]=j;else for(const m in j)AN[m=='all'?k:`${k}-${m}`]=j[m]}catch{err=1;la[k]=0}if(page!='about')show()}
 const Y4=[2026,2031,2036,2041];
 const need=()=>S.mode=='scen'&&S.ssp=='both'?['SSP1','SSP2']:[S.ssp=='both'?'SSP2':S.ssp];
 const get=(p,k)=>C[p][k];
 function build(){const T=t(),d=S.split,m=S.metric,x=ti(),p0=need()[0],R=[];
- if(cmpm()){const f=k=>sum(vec(C[p0][k],m,x,DIM[S.topic][0])),b=f(sk(S.amb,31,2026));for(const k of[1,2,4,8,16]){const v=Y4.slice(1).map(y=>{const d=f(sk(S.amb,'d'+k,y))-b;return Math.abs(d)<1e-6?0:d});R.push({n:T.ms[k],v,d:v.map(q=>q*T.k),t:v[2]})}return R}
+ if(cmpm()){const f=k=>sum(vec(C[p0][k],m,x,DIM[S.topic][0])),b=f(sk(S.amb,31,2026));for(const k of[1,2,4,8,16]){const v=Y4.slice(1).map(y=>{const d=f(sk(S.amb,'d'+k,y))-b;return Math.abs(d)<15/(SC[m]||SC.eprim)?0:d});R.push({n:T.ms[k],v,d:v.map(q=>q*T.k),t:v[2]})}return R}
  if(S.mode=='trend'){const c=AN[ak()];if(m[0]!='e')for(let i=0;i<45;i++)R.push({n:''+(1980+i),y:1980+i,v:vec(AN.history,m,i,d)});for(let i=0;i<76;i++)R.push({n:''+(2025+i),y:2025+i,v:vec(c,m,i,d)})}
  else if(S.mode=='scen')for(const p of need())for(const a of['N','L','M','H'])R.push({n:T.amb[a],f:need().length>1?p+(L=='zh'?'':', ')+lc(T.amb[a]):T.amb[a],v:vec(get(p,sk(a,S.ms,S.start)),m,x,d),b:vec(C[p].N,m,x,d),z:a=='N',g:p});
  else if(S.mode=='start'){R.push({n:T.amb.N,v:vec(C[p0].N,m,x,d),b:vec(C[p0].N,m,x,d),z:1});for(const y of Y4)R.push({n:T.st(y),y,v:vec(get(p0,sk(S.amb,S.dl=='all'||y==2026?31:'d'+S.dl,y)),m,x,d),b:R[0].v})}
@@ -305,7 +318,7 @@ function show(){const T=t(),tr=S.mode=='trend',ok=tr?AN[ak()]&&AN.history:need()
  hold();$('plot').classList.toggle('wait',!ok&&!!rows&&!err);if(!ok&&rows&&!err)return;if(!ok){$('msg').hidden=false;$('msg').textContent=err?T.fail:tr||need().every(p=>C[p])?T.ld:T.load(pc);return}rows=build();const nb=rows.length&&rows.every(r=>r.nb),pick=S.b.some(Boolean)&&(S.topic=='area'||S.m.some(Boolean)),has=rows.length&&cats().length&&!nb;$('png').disabled=$('csv').disabled=!has;$('msg').textContent=has?'':!pick?T.none:nb&&rows.some(r=>r.t)?T.nob:S.metric=='reno'?T.zren:T.zero;$('msg').hidden=!!has;if(!has){$('plot').innerHTML='';$('plot').hidden=false;$('tab').hidden=true}else{$('plot').hidden=S.view!='c';$('tab').hidden=S.view!='t'}$('cap').hidden=!has;if(!has){$('find').textContent='';$('ttl').textContent=ttl1();$('cap').innerHTML=caption();return}
  finding();S.view=='c'?chart():tableV()}
 const re=()=>{fix();controls();show()};
-async function load(p){if(C[p]||load[p])return;load[p]=1;try{const r=await fetch(`cube-${p.toLowerCase()}.json`+(window.claude?'':'?v=3'));if(!r.ok)throw 0;const d=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await d.read();if(done)break;c.push(value);n+=value.length;pc=Math.min(99,Math.round(n/10500));if(!C[p]&&need().includes(p)&&!rows)$('msg').textContent=t().load(pc)}C[p]=JSON.parse(await new Blob(c).text())}catch{err=1;load[p]=0}if(page!='about'&&need().includes(p))show()}
+async function load(p){if(C[p]||load[p])return;load[p]=1;try{const r=await fetch(`cube-${p.toLowerCase()}.json`+(window.claude?'':'?v=4'));if(!r.ok)throw 0;const d=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await d.read();if(done)break;c.push(value);n+=value.length;pc=Math.min(99,Math.round(n/10500));if(!C[p]&&need().includes(p)&&!rows)$('msg').textContent=t().load(pc)}C[p]=JSON.parse(await new Blob(c).text())}catch{err=1;load[p]=0}if(page!='about'&&need().includes(p))show()}
 
 const nar=matchMedia('(max-width:860px)'),sd=$('side'),sq=sd.querySelector('summary');sq.addEventListener('click',e=>{if(!nar.matches)e.preventDefault()});const fold=()=>{sd.open=!nar.matches;sq.tabIndex=nar.matches?0:-1};nar.addEventListener('change',fold);
 $('mode').addEventListener('change',e=>{S.mode=e.target.value;S.amb=S.mode=='trend'||S.mode=='bld'?'N':'H';re();$('mode').querySelector(':checked').focus({preventScroll:true})});
