@@ -16,7 +16,7 @@ building type, structure, material, scenario and start year of mitigation. It is
 |---|---|
 | `index.html` | The explorer. It needs no build step and no external library. |
 | `cube-ssp1.json`, `cube-ssp2.json` | Results every five years from 2025 to 2100, and cumulative values, for 73 scenarios per pathway |
-| `annual/` | Annual results by scenario, and the historical series from 1980 |
+| `annual/` | Annual results by scenario, and the historical series from 1980. Scenarios with one measure delayed are in the cube files only |
 | `fonts/` | Inter, Source Serif 4, and subsets of Noto Sans SC and Noto Serif SC for the Chinese text |
 
 To run the explorer on your own computer, start a local server in this folder (`python -m http.server`) and open
