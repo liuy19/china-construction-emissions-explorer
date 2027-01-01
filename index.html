@@ -221,7 +221,7 @@ const Y4=[2026,2031,2036,2041];
 const need=()=>S.mode=='scen'&&S.ssp=='both'?['SSP1','SSP2']:[S.ssp=='both'?'SSP2':S.ssp];
 const get=(p,k)=>C[p][k];
 function build(){const T=t(),d=S.split,m=S.metric,x=ti(),p0=need()[0],R=[];
- if(cmpm()){const f=k=>sum(vec(C[p0][k],m,x,DIM[S.topic][0])),b=f(sk(S.amb,31,2026));for(const k of[1,2,4,8,16]){const v=Y4.slice(1).map(y=>{const d=f(sk(S.amb,'d'+k,y))-b;return Math.abs(d)<15/(SC[m]||SC.eprim)?0:d});R.push({n:T.ms[k],v,d:v.map(q=>q*T.k),t:v[2]})}return R}
+ if(cmpm()){const f=k=>sum(vec(C[p0][k],m,x,DIM[S.topic][0])),b=f(sk(S.amb,31,2026));for(const k of[1,2,4,8,16]){const v=Y4.slice(1).map(y=>{const d=f(sk(S.amb,'d'+k,y))-b;return Math.abs(d)<Math.max(5e-5,15/(SC[m]||SC.eprim))?0:d});R.push({n:T.ms[k],v,d:v.map(q=>q*T.k),t:v[2]})}return R}
  if(S.mode=='trend'){const c=AN[ak()];if(m[0]!='e')for(let i=0;i<45;i++)R.push({n:''+(1980+i),y:1980+i,v:vec(AN.history,m,i,d)});for(let i=0;i<76;i++)R.push({n:''+(2025+i),y:2025+i,v:vec(c,m,i,d)})}
  else if(S.mode=='scen')for(const p of need())for(const a of['N','L','M','H'])R.push({n:T.amb[a],f:need().length>1?p+(L=='zh'?'':', ')+lc(T.amb[a]):T.amb[a],v:vec(get(p,sk(a,S.ms,S.start)),m,x,d),b:vec(C[p].N,m,x,d),z:a=='N',g:p});
  else if(S.mode=='start'){R.push({n:T.amb.N,v:vec(C[p0].N,m,x,d),b:vec(C[p0].N,m,x,d),z:1});for(const y of Y4)R.push({n:T.st(y),y,v:vec(get(p0,sk(S.amb,S.dl=='all'||y==2026?31:'d'+S.dl,y)),m,x,d),b:R[0].v})}
