@@ -30,8 +30,8 @@ The model code, input data and results of the paper are archived on Zenodo:
 
 
 “By mitigation measure” shows each measure applied on its own. These scenarios were computed with the same model for
-this explorer and are not part of the Zenodo record. “Delay of a single measure” uses the data of Fig. 3c and
-Supplementary Fig. 7.
+this explorer and are not part of the Zenodo record. In “By start year”, delaying one measure reproduces the data of
+Fig. 3c and Supplementary Fig. 7.
 
 ## Licence
 
